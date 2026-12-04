@@ -69,9 +69,8 @@ a{color:inherit}
   transform:translateY(calc(var(--hp,0) * 140px));transition:transform .1s linear}
 .hero-grid{position:relative;display:grid;grid-template-columns:1.15fr 1fr;gap:24px;align-items:center}
 .xe-line{display:inline-block;font-size:14px;font-weight:600;color:var(--cyan);background:rgba(92,200,255,.1);border:1px solid rgba(92,200,255,.28);padding:7px 14px;border-radius:999px;margin-bottom:18px}
-.xe-line [data-xe-text]{display:none}
-.xe-line [data-xe-text=""]{display:inline}
-.xe-dich-vu .xe-line [data-xe-text=""],.xe-gia-dinh .xe-line [data-xe-text=""]{display:none}
+.xe-line,.xe-line [data-xe-text]{display:none}
+.xe-dich-vu .xe-line,.xe-gia-dinh .xe-line{display:inline-block}
 .xe-dich-vu .xe-line [data-xe-text="dich-vu"],.xe-gia-dinh .xe-line [data-xe-text="gia-dinh"]{display:inline}
 .hero h1{font-weight:800;letter-spacing:-.025em}
 .hero h1 .l1{display:block;font-size:clamp(18px,2.2vw,24px);font-weight:700;letter-spacing:.2em;color:#fff;opacity:.9;margin-bottom:8px}
@@ -108,7 +107,7 @@ a{color:inherit}
 /* ---------- KHỐI 2: ba kênh (ghim màn hình) ---------- */
 .chap{position:relative;background:linear-gradient(var(--night),var(--deep) 30%)}
 .chap-head{padding:96px 0 24px;text-align:center}
-.chap-head .lead{margin:16px auto 0}
+.chap-head .lead{margin:16px auto 0;max-width:760px}
 .pin{position:relative;height:360vh}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:center;width:min(1200px,100% - 32px);margin:0 auto;padding:70px 0 24px}
 .steps{position:absolute;top:66px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:3;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:4px;border-radius:999px;backdrop-filter:blur(8px)}
@@ -163,6 +162,29 @@ a{color:inherit}
 .grp button[aria-pressed="true"]{background:#fff;color:var(--ink)}
 .pbar{height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
 .pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--kv));transform-origin:left;transform:scaleX(var(--p,0));transition:transform .1s linear}
+/* 05/12: thẻ chữ xếp chồng trong 1 ô lưới, khung cao đúng bằng thẻ dài nhất (không ước lượng min-height) */
+.cards{display:grid}
+.card{position:relative;inset:auto;grid-area:1/1}
+/* 05/12 máy tính: khối ghim vừa đúng 1 màn hình ở mọi chiều cao laptop (Tin 05/12: thẻ chữ bị cắt, không cuộn xuống được);
+   màn hình máy co theo chỗ trống thật (100cqh), thanh chọn ①②③ nằm dưới thanh trên, không đè màn hình máy */
+@media (min-width:901px){
+  .stage{grid-template-columns:1fr 1.15fr;grid-template-rows:minmax(0,1fr) auto auto;grid-template-areas:"m d" "m c" "m p";column-gap:28px;row-gap:16px;align-items:stretch;padding:124px 0 24px}
+  .steps{top:74px}
+  .right{display:contents}
+  .stage>.m3d{grid-area:m;align-self:center;height:min(62vh,560px)}
+  .devbox{grid-area:d;min-height:0;container-type:size;display:flex;align-items:flex-end;justify-content:center}
+  .dev{width:min(100%,calc((100cqh - 42px) * 1.3318 + 24px))}
+  .cards{grid-area:c;min-height:0}
+  .pbar{grid-area:p}
+}
+/* laptop thấp: chữ sang cột trái dưới máy 3D, màn hình máy dùng hết chiều cao cột phải */
+@media (min-width:901px) and (max-height:820px){
+  .stage{grid-template-columns:1fr 1.25fr;grid-template-rows:minmax(0,1fr) auto auto;grid-template-areas:"m d" "c d" "p d";padding:116px 0 20px}
+  .steps{top:70px}
+  .stage>.m3d{align-self:stretch;height:auto;min-height:0}
+  .devbox{align-items:center}
+  .card h3{font-size:clamp(20px,2.2vw,26px)}
+}
 
 /* ngày / đêm + nhóm */
 .dn{padding:40px 0 30px}
@@ -246,6 +268,10 @@ a{color:inherit}
 .ft svg{width:28px;height:28px;color:var(--kv);margin-bottom:8px}
 .ft h3{font-size:15px;font-weight:800;line-height:1.3}
 .ft p{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.5}
+.durab{background:#fff;padding:88px 0 96px}
+.durab .feat{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px}
+.durab .ft{background:var(--light)}
+.durab .ft.ins{background:linear-gradient(135deg,#eef5ff,#fff7e6);border-color:#cfe0fb}
 .no4g{margin-top:18px;font-size:14px;color:var(--mut);padding:12px 16px;border-left:3px solid var(--kv);background:#fff;border-radius:0 12px 12px 0}
 
 /* ---------- KHỐI 5: giá ---------- */
@@ -379,6 +405,8 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
   .ft svg{grid-row:span 2;margin:2px 0 0}
   .ft p{font-size:14px;margin-top:2px}
   .review{padding:72px 0 56px}
+  .durab{padding:64px 0 64px}
+  .durab .feat{grid-template-columns:minmax(0,1fr);margin-top:24px}
   .rv-grid{gap:28px;margin-top:28px}
   /* khối giá: không tràn ngang ở máy 360–375 px */
   .pcard{grid-template-columns:minmax(0,1fr);border-radius:22px}
@@ -394,6 +422,7 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
   form input,form select{font-size:16px}
 }
 @media (min-width:901px){.bar{display:none}}
+@media (min-width:901px) and (max-height:760px){.fbox{position:static}}
 @media (max-width:380px){.hero h1 .l2{font-size:31px}.hero .cta .btn{padding:13px 10px;font-size:13.5px}}
 @media (max-height:700px) and (max-width:900px){.card p{display:none}.cards{min-height:136px}.hero .type{display:none}.chips{display:none}.stage2 .txt{top:58px}}
 /* giảm chuyển động hoặc không ghim được: nội dung tĩnh, không mất chữ */
@@ -401,7 +430,8 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
 .static .stage,.static .stage2{position:relative;height:auto;min-height:0}
 .static .stage{padding:20px 0}
 .static .stage2{height:90vh}
-.static .card{position:relative;opacity:1;transform:none;margin-bottom:18px}
+.static .card{position:relative;grid-area:auto;opacity:1;transform:none;margin-bottom:18px}
+.static .stage{display:block}.static .devbox{height:auto;container-type:normal}.static .dev{width:min(100%,640px);margin:0 auto 18px}
 .static .cards{min-height:0}
 .static .steps,.static .pbar{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
@@ -420,7 +450,7 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
   <div class="bigs" aria-hidden="true">S770</div>
   <div class="wrap hero-grid">
     <div>
-      <p class="xe-line"><span data-xe-text="">Xe mình có cần lắp thêm cam trong và cam sau không?</span><span data-xe-text="dich-vu">Xe chạy dịch vụ: lưu rõ đường trước, khoang khách và phía sau.</span><span data-xe-text="gia-dinh">Chuyến đi cả nhà: lưu lại đường trước, trong xe và phía sau.</span></p>
+      <p class="xe-line"><span data-xe-text="dich-vu">Xe chạy dịch vụ: lưu rõ đường trước, khoang khách và phía sau.</span><span data-xe-text="gia-dinh">Chuyến đi cả nhà: lưu lại đường trước, trong xe và phía sau.</span></p>
       <h1>
         <span class="l1">VIETMAP S770</span>
         <span class="l2 tu"><span style="animation-delay:0ms">3</span> <span style="animation-delay:110ms">kênh</span> <span style="animation-delay:220ms">ghi</span> <span style="animation-delay:330ms">hình,</span><br><span class="hl" style="animation-delay:440ms">trong</span> <span class="hl" style="animation-delay:550ms">1</span> <span class="hl" style="animation-delay:660ms">hành</span> <span class="hl" style="animation-delay:770ms">trình</span></span>
@@ -448,8 +478,8 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
 <section class="chap" id="ba-kenh">
   <div class="wrap chap-head">
     <p class="eyebrow rv">Trước · Trong xe · Sau</p>
-    <h2 class="h2 rv d1">Ba góc quay của VIETMAP S770 trên một chuyến đi</h2>
-    <p class="lead rv d2">Khi ngồi lái, Anh/chị chủ yếu nhìn đường phía trước. VIETMAP S770 gồm 3 camera ghi hình cho phía trước, trong xe và phía sau.</p>
+    <h2 class="h2 rv d1">3 góc ghi hình – bao quát diễn biến trên mọi hành trình</h2>
+    <p class="lead rv d2">Không chỉ ghi lại những gì diễn ra phía trước xe, S770 còn mở rộng góc ghi hình vào trong khoang lái và phía sau xe. Hệ thống 3 camera giúp lưu lại diễn biến từ nhiều hướng, cung cấp thêm thông tin quan trọng khi cần xem lại hành trình.</p>
   </div>
 
   <div class="pin" id="pin1">
@@ -549,8 +579,8 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
         <div class="fb" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/t_front.webp" alt="" loading="lazy"></div>
       </div>
       <div class="rv">
-        <p class="eyebrow">Cầm máy trên tay</p>
-        <h3 class="h2" style="font-size:clamp(24px,3vw,34px)">Xoay xem VIETMAP S770</h3>
+        <p class="eyebrow">Trải nghiệm 360°</p>
+        <h3 class="h2" style="font-size:clamp(24px,3vw,34px)">Khám phá S770 ở mọi góc nhìn</h3>
         <p class="lead" style="margin-top:10px">Kéo để xoay xem máy 3D và bấm nút ▲ ▼ để đổi giao diện màn hình.</p>
         <div class="keys"><button type="button" data-ui="-1" aria-label="Giao diện trước">▲</button><button type="button" data-ui="1" aria-label="Giao diện sau">▼</button><output id="uiNo">1 / 4</output></div>
       </div>
@@ -587,25 +617,37 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
   </div>
 </section>
 
-<!-- KHỐI 4 · XEM LẠI VÀ ĐỘ BỀN -->
+<!-- KHỐI 4 · XEM LẠI SAU CHUYẾN ĐI (05/12: tách riêng khỏi độ bền) -->
 <section class="lt review" id="xem-lai">
   <div class="wrap">
     <p class="eyebrow rv">Sau chuyến đi</p>
-    <h2 class="h2 rv d1">Xem lại sau chuyến đi và độ bền máy</h2>
-    <p class="lead rv d2" style="margin-top:12px">Kết nối điện thoại xem lại video khi ở gần xe, dùng pin siêu tụ điện bền bỉ và hỗ trợ thẻ nhớ tối đa 512GB.</p>
+    <h2 class="h2 rv d1">Dễ dàng xem lại và quản lý dữ liệu hành trình</h2>
+    <p class="lead rv d2" style="margin-top:12px">Kết nối điện thoại với VIETMAP S770 qua Wi-Fi 6 và Bluetooth để xem, tải video ngay cạnh xe. Mỗi video được lưu kèm thông tin GPS, giúp Anh/chị thuận tiện tra cứu lại thời gian, tốc độ và vị trí di chuyển.</p>
     <div class="rv-grid">
       <div class="phone" id="phone"><div class="in"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/p_ar_v2.webp" alt="Video AR trên VIETMAP LIVE: khoảng cách và tốc độ các xe xung quanh, biển giới hạn tốc độ, tốc độ xe mình và bản đồ" loading="lazy" width="1400" height="662"><span class="illu">Hình ảnh minh họa</span></div></div>
       <div>
         <div class="feat">
-          <div class="ft rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg><h3>Kết nối Wi-Fi 6 và Bluetooth</h3><p>Mở VIETMAP REC hoặc VIETMAP LIVE bấm "Ok" để tự kết nối xem và tải video.</p></div>
-          <div class="ft rv d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><h3>Lưu 4 dữ liệu GPS</h3><p>Mỗi đoạn video đều ghi kèm thời gian, tốc độ, kinh độ và vĩ độ của xe.</p></div>
-          <div class="ft rv d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 15l3-4 2 2 3-4"/></svg><h3>Video AR trên VIETMAP LIVE</h3><p>Dựng video có tốc độ, biển số, khung xe, thang khoảng cách ước tính và bản đồ nhỏ.</p></div>
-          <div class="ft rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 11v2M9 10l-2 3h4l-2 3"/></svg><h3>Pin siêu tụ điện</h3><p>Không bị phồng do nóng, tuổi thọ dài hơn pin thường, hoạt động từ -10°C đến 60°C.</p></div>
-          <div class="ft rv d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>G-sensor và nút khóa tay</h3><p>Cảm biến G-sensor tự khóa video khi va chạm; nút giữa thân máy dùng khóa tay.</p></div>
-          <div class="ft rv d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3h8l4 4v14H7z"/><path d="M10 7v3M13 7v3M16 9v1"/></svg><h3>Thẻ nhớ tối đa 512GB</h3><p>Hỗ trợ thẻ MicroSD tối đa 512GB, màn hình IPS 2.4 inch kèm 5 nút bấm trực tiếp.</p></div>
+          <div class="ft rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg><h3>Kết nối Wi-Fi 6 và Bluetooth</h3><p>Kết nối với VIETMAP REC hoặc VIETMAP LIVE để xem và tải video trực tiếp trên điện thoại khi ở gần xe.</p></div>
+          <div class="ft rv d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><h3>Lưu trữ dữ liệu GPS</h3><p>Video ghi kèm thời gian, tốc độ, kinh độ và vĩ độ, hỗ trợ tra cứu thông tin hành trình.</p></div>
+          <div class="ft rv d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 15l3-4 2 2 3-4"/></svg><h3>Hỗ trợ Video AR</h3><p>Dựng video kèm tốc độ, biển tốc độ, khung xe, biển số và khoảng cách ước tính trên VIETMAP LIVE.</p></div>
+          <div class="ft rv d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3h8l4 4v14H7z"/><path d="M10 7v3M13 7v3M16 9v1"/></svg><h3>Thẻ nhớ tối đa 512GB</h3><p>Hỗ trợ thẻ MicroSD tối đa 512GB, ghi vòng lặp liên tục khi thẻ đầy.</p></div>
         </div>
         <p class="no4g rv">Lưu ý: VIETMAP S770 không có 4G nên không xem từ xa, chỉ kết nối xem và tải video khi ở gần xe.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- KHỐI 4b · ĐỘ BỀN VÀ BẢO VỆ DỮ LIỆU (05/12) -->
+<section class="lt durab" id="do-ben">
+  <div class="wrap">
+    <p class="eyebrow rv">Độ bền và bảo vệ dữ liệu</p>
+    <h2 class="h2 rv d1">Vận hành ổn định, bảo vệ những đoạn video quan trọng</h2>
+    <p class="lead rv d2" style="margin-top:12px">VIETMAP S770 sử dụng pin siêu tụ điện thay cho pin thông thường, kết hợp cảm biến G-sensor và nút khóa video thủ công, hỗ trợ bảo vệ dữ liệu trong những tình huống cần thiết.</p>
+    <div class="feat">
+      <div class="ft rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 11v2M9 10l-2 3h4l-2 3"/></svg><h3>Pin siêu tụ điện</h3><p>Hạn chế phồng pin, hỗ trợ hoạt động trong dải nhiệt độ từ -10°C đến 60°C.</p></div>
+      <div class="ft rv d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>G-sensor và nút khóa video</h3><p>Tự động khóa video khi phát hiện va chạm hoặc chủ động khóa thủ công để tránh ghi đè dữ liệu quan trọng.</p></div>
+      <div class="ft ins rv d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>Bảo hiểm trách nhiệm sản phẩm đến 60 tỷ</h3><p>Bảo hành chính hãng 12 tháng, 1 đổi 1 trong 30 ngày đầu nếu có lỗi phần cứng do nhà sản xuất.</p></div>
     </div>
   </div>
 </section>
@@ -631,7 +673,7 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
           </div>
         </div>
         <ul class="pl">
-          <li>Bảo hành 12 tháng kèm bảo hiểm trách nhiệm sản phẩm. 1 đổi 1 trong 30 ngày đầu nếu có lỗi phần cứng do nhà sản xuất.</li>
+          <li>Bảo hành 12 tháng kèm bảo hiểm trách nhiệm sản phẩm đến 60 tỷ. 1 đổi 1 trong 30 ngày đầu nếu có lỗi phần cứng do nhà sản xuất.</li>
         </ul>
         <p class="install">Máy cắm nguồn qua tẩu sạc 12V và cổng Type-C, không cắt đấu điện xe, đại lý VIETMAP toàn quốc hỗ trợ lắp đặt.</p>
         <a class="btn" href="#dang-ky">Đăng ký để đại lý gọi tư vấn</a>
@@ -652,7 +694,7 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
         <details><summary>Có xem video từ xa trên điện thoại được không?</summary><p>Không. VIETMAP S770 không có 4G nên không xem từ xa. Anh/chị kết nối qua Wi-Fi 6 và Bluetooth trên ứng dụng VIETMAP REC hoặc VIETMAP LIVE để xem và tải video khi ở gần xe.</p></details>
         <details><summary>Lắp S770 có phải đấu vào điện xe không?</summary><p>Không cần đấu điện xe. Máy cấp nguồn trực tiếp qua tẩu sạc 12V và cổng Type-C. Đại lý VIETMAP toàn quốc hỗ trợ lắp gọn dây và không ảnh hưởng xe.</p></details>
         <details><summary>Mua máy rồi có cần mua thêm thẻ nhớ không?</summary><p>Trong hộp đã tặng kèm sẵn thẻ nhớ 64GB để dùng ngay. Nếu muốn lưu được lâu hơn, máy hỗ trợ thẻ nhớ MicroSD dung lượng tối đa 512GB.</p></details>
-        <details><summary>Chính sách bảo hành như thế nào?</summary><p>Máy được bảo hành chính hãng 12 tháng kèm bảo hiểm trách nhiệm sản phẩm, 1 đổi 1 trong 30 ngày đầu nếu có lỗi phần cứng do nhà sản xuất.</p></details>
+        <details><summary>Chính sách bảo hành như thế nào?</summary><p>Máy được bảo hành chính hãng 12 tháng kèm bảo hiểm trách nhiệm sản phẩm đến 60 tỷ, 1 đổi 1 trong 30 ngày đầu nếu có lỗi phần cứng do nhà sản xuất.</p></details>
         <details><summary>Mua và lắp VIETMAP S770 ở đâu?</summary><p>VIETMAP S770 bán tại hệ thống đại lý VIETMAP toàn quốc. Anh/chị để lại số điện thoại ở form bên cạnh, đại lý gần nhất sẽ gọi tư vấn và hẹn lịch lắp.</p></details>
         <details id="tvc"><summary>Xem TVC giới thiệu VIETMAP S770</summary><div class="vid"><video controls preload="none" playsinline poster="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/tvc_poster.webp" data-src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/s770_tvc_720p.mp4"></video></div></details>
       </div>
