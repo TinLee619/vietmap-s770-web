@@ -8,14 +8,14 @@
 <meta name="description" content="VIETMAP S770: 3 kênh ghi hình, trong 1 hành trình. Camera trước 2K, camera trong xe hồng ngoại, camera sau R04. Giá 4.390.000đ trọn bộ 3 camera, tặng kèm thẻ nhớ 64GB và VIETMAP LIVE Pro 6 tháng.">
 <meta property="og:title" content="VIETMAP S770 · 3 kênh ghi hình, trong 1 hành trình">
 <meta property="og:description" content="Camera hành trình 3 kênh: phía trước, trong xe và phía sau. 4.390.000đ trọn bộ 3 camera.">
-<meta property="og:image" content="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@ed32d24/t_hero_set.webp">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/t_hero_set.webp">
 <meta name="theme-color" content="#031327">
 <link rel="icon" href="https://static.ladipage.net/68947f19bbabe10012a14ddc/favicon-20260420083540-jwy3e.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@ed32d24/t_hero_set.webp">
+<link rel="preload" as="image" href="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/t_hero_set.webp">
 <script>document.documentElement.classList.add('js');</script>
 <!-- Meta Pixel: Vietmap's Pixel 604901703240366 (pixel của Vietmap Ad Account, cùng pixel trên vietmap.vn; Tin 04/12 "bạn gắn luôn nhé") -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','604901703240366');fbq('track','PageView');</script>
@@ -238,8 +238,8 @@ a{color:inherit}
   transform:translateY(calc((1 - var(--pp,1)) * 80px)) rotate(calc((1 - var(--pp,1)) * -6deg));transition:transform .1s linear}
 .phone .in{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden}
 .phone .in img{width:100%;height:100%;object-fit:cover}
-.phone .in::before{content:"";position:absolute;left:10px;top:50%;width:18px;height:60px;transform:translateY(-50%);border-radius:10px;background:#000;z-index:2}
-.phone .illu{right:12px;top:auto;bottom:10px}
+.phone::after{content:"";position:absolute;left:8px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#1f262e;box-shadow:inset 0 0 0 2px #0a0c0f}
+.phone .illu{right:12px;top:10px;bottom:auto}
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .ft{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;transition:transform .3s,box-shadow .3s}
 .ft:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(11,27,44,.1)}
@@ -324,7 +324,8 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
   .stage .m3d{height:auto;min-height:120px;order:0}
   .rear-chip{right:2%;height:34%}
   .right{display:contents}
-  .dev{order:1;padding:8px 8px 22px;border-radius:16px}
+  .devbox{order:1;align-self:stretch;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center}
+  .dev{padding:8px 8px 22px;border-radius:16px}
   .cards{order:2;min-height:150px}
   .pbar{display:none}
   .card h3{font-size:20px;margin:2px 0 4px}
@@ -357,7 +358,8 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
   .scrollcue{display:none}
   /* khối ba kênh ghim: màn hình máy co theo chiều cao để thẻ chữ không bị cắt */
   .steps button{padding:9px 12px}
-  .dev{width:min(100%,calc((100svh - 430px) * 1.33 + 16px));margin:0 auto}
+  /* 04/12: màn hình máy co theo đúng chỗ trống thật (không ước lượng theo chiều cao màn) để thẻ chữ không đè ảnh */
+  .dev{width:min(100%,calc((100cqh - 30px) * 1.3318 + 16px));margin:0}
   .stage .m3d{min-height:96px}
   .card h3{font-size:18px;line-height:1.3}
   .cards{min-height:212px}
@@ -405,10 +407,10 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
-<body data-base="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@ed32d24/">
+<body data-base="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/">
 
 <header class="nav" id="nav">
-  <a href="#mo-dau"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@ed32d24/logo_w.webp" alt="VIETMAP" width="560" height="82"></a>
+  <a href="#mo-dau"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/logo_w.webp" alt="VIETMAP" width="560" height="82"></a>
   <a class="btn" href="#dang-ky">Đăng ký tư vấn</a>
 </header>
 
@@ -434,7 +436,7 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
       </div>
     </div>
     <div class="prod">
-      <img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@ed32d24/t_hero_set.webp" alt="Bộ camera hành trình VIETMAP S770: thân máy có camera trước, camera trong xe và camera sau R04" width="1100" height="825" fetchpriority="high">
+      <img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/t_hero_set.webp" alt="Bộ camera hành trình VIETMAP S770: thân máy có camera trước, camera trong xe và camera sau R04" width="1100" height="825" fetchpriority="high">
       <i class="lens a" aria-hidden="true"></i><i class="lens b" aria-hidden="true"></i><i class="lens c" aria-hidden="true"></i>
       <span class="tag c">Phía trước · 2K</span><span class="tag a">Trong xe · hồng ngoại</span><span class="tag b">Phía sau · R04</span>
     </div>
@@ -459,23 +461,23 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
       </div>
       <div class="m3d" id="m3dA">
         <div class="fb" aria-hidden="true">
-          <img class="s1" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@ed32d24/t_side.webp" alt="" loading="lazy">
-          <img class="s2" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@ed32d24/t_cabin.webp" alt="" loading="lazy">
-          <img class="s3" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@ed32d24/t_front.webp" alt="" loading="lazy">
+          <img class="s1" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/t_side.webp" alt="" loading="lazy">
+          <img class="s2" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/t_cabin.webp" alt="" loading="lazy">
+          <img class="s3" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/t_front.webp" alt="" loading="lazy">
         </div>
-        <div class="rear-chip"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@ed32d24/t_rear_c.webp" alt="Camera sau R04" loading="lazy" width="219" height="408"><small>Camera sau R04</small></div>
+        <div class="rear-chip"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/t_rear_c.webp" alt="Camera sau R04" loading="lazy" width="219" height="408"><small>Camera sau R04</small></div>
       </div>
       <div class="right">
-        <div class="dev">
+        <div class="devbox"><div class="dev">
           <div class="scr" id="scr" data-step="1">
             <span class="rec"><i></i>REC</span>
             <span class="illu">Hình ảnh minh họa</span>
-            <div class="pane f"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@ed32d24/ai_front_day.webp" alt="Khung hình camera trước: đường phố Việt Nam phía trước xe" loading="lazy" width="1280" height="720"><span class="lb">① Trước · 2K</span></div>
-            <div class="pane c"><img class="svc" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@ed32d24/ai_cabin_service.webp" alt="Khung hình camera trong xe chạy dịch vụ: tài xế và khách ngồi sau" loading="lazy" width="1280" height="720"><img class="fam" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@ed32d24/ai_cabin_family.webp" alt="Khung hình camera trong xe gia đình: bố mẹ phía trước, con ngồi ghế trẻ em hàng sau" loading="lazy" width="1280" height="720"><span class="lb">② Trong xe</span></div>
-            <div class="pane r"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@ed32d24/ai_rear_day.webp" alt="Khung hình camera sau R04: đường phía sau xe nhìn qua kính sau" loading="lazy" width="1280" height="720"><span class="lb">③ Sau · R04</span></div>
+            <div class="pane f"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/ai_front_day.webp" alt="Khung hình camera trước: đường phố Việt Nam phía trước xe" loading="lazy" width="1280" height="720"><span class="lb">① Trước · 2K</span></div>
+            <div class="pane c"><img class="svc" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/ai_cabin_service.webp" alt="Khung hình camera trong xe chạy dịch vụ: tài xế và khách ngồi sau" loading="lazy" width="1280" height="720"><img class="fam" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/ai_cabin_family.webp" alt="Khung hình camera trong xe gia đình: bố mẹ phía trước, con ngồi ghế trẻ em hàng sau" loading="lazy" width="1280" height="720"><span class="lb">② Trong xe</span></div>
+            <div class="pane r"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/ai_rear_day.webp" alt="Khung hình camera sau R04: đường phía sau xe nhìn qua kính sau" loading="lazy" width="1280" height="720"><span class="lb">③ Sau · R04</span></div>
           </div>
           <span class="brand">VIETMAP</span><span class="model">S770</span>
-        </div>
+        </div></div>
         <div class="cards">
           <div class="card s1">
             <p class="k">① Phía trước</p>
@@ -512,8 +514,8 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
         <div>
           <div role="tabpanel" id="tp-dv" aria-labelledby="tb-dv">
             <div class="cmp hint" data-cmp>
-              <img class="night" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@ed32d24/ai_cabin_service_night.webp" alt="Khoang xe dịch vụ ban đêm, camera trong ghi bằng hồng ngoại" loading="lazy" width="1280" height="720">
-              <img class="day" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@ed32d24/ai_cabin_service.webp" alt="Khoang xe dịch vụ ban ngày, màu thật" loading="lazy" width="1280" height="720">
+              <img class="night" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/ai_cabin_service_night.webp" alt="Khoang xe dịch vụ ban đêm, camera trong ghi bằng hồng ngoại" loading="lazy" width="1280" height="720">
+              <img class="day" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/ai_cabin_service.webp" alt="Khoang xe dịch vụ ban ngày, màu thật" loading="lazy" width="1280" height="720">
               <span class="t l">Ban ngày (màu thật)</span><span class="t r">Ban đêm (hồng ngoại)</span>
               <span class="illu">Hình ảnh minh họa</span>
               <i class="knob"></i>
@@ -522,8 +524,8 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
           </div>
           <div role="tabpanel" id="tp-gd" aria-labelledby="tb-gd" hidden>
             <div class="cmp" data-cmp>
-              <img class="night" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@ed32d24/ai_cabin_family_night.webp" alt="Khoang xe gia đình ban đêm, camera trong ghi bằng hồng ngoại" loading="lazy" width="1280" height="720">
-              <img class="day" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@ed32d24/ai_cabin_family.webp" alt="Khoang xe gia đình ban ngày, màu thật" loading="lazy" width="1280" height="720">
+              <img class="night" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/ai_cabin_family_night.webp" alt="Khoang xe gia đình ban đêm, camera trong ghi bằng hồng ngoại" loading="lazy" width="1280" height="720">
+              <img class="day" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/ai_cabin_family.webp" alt="Khoang xe gia đình ban ngày, màu thật" loading="lazy" width="1280" height="720">
               <span class="t l">Ban ngày (màu thật)</span><span class="t r">Ban đêm (hồng ngoại)</span>
               <span class="illu">Hình ảnh minh họa</span>
               <i class="knob"></i>
@@ -544,7 +546,7 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
   <div class="wrap play">
     <div class="play-grid">
       <div class="m3d" id="m3dB">
-        <div class="fb" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@ed32d24/t_front.webp" alt="" loading="lazy"></div>
+        <div class="fb" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/t_front.webp" alt="" loading="lazy"></div>
       </div>
       <div class="rv">
         <p class="eyebrow">Cầm máy trên tay</p>
@@ -560,7 +562,7 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
 <section class="signs" id="bien-bao">
   <div class="pin2" id="pin2">
     <div class="stage2" id="stage2" data-s="1">
-      <div class="bg" data-bg="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@ed32d24/ai_signs_bg.webp"></div>
+      <div class="bg" data-bg="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/ai_signs_bg.webp"></div>
       <div class="wrap txt">
         <h2 class="h2">Cảnh báo giao thông bằng giọng nói chạy offline</h2>
         <p>Dựa trên dữ liệu giao thông VIETMAP và chạy offline, nên trời mưa, đi đêm hay biển báo bị khuất máy vẫn nhắc. Anh/chị chọn được giọng 3 miền và bật tắt tùy ý.</p>
@@ -592,7 +594,7 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
     <h2 class="h2 rv d1">Xem lại sau chuyến đi và độ bền máy</h2>
     <p class="lead rv d2" style="margin-top:12px">Kết nối điện thoại xem lại video khi ở gần xe, dùng pin siêu tụ điện bền bỉ và hỗ trợ thẻ nhớ tối đa 512GB.</p>
     <div class="rv-grid">
-      <div class="phone" id="phone"><div class="in"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@ed32d24/p_ar.webp" alt="Video AR trên VIETMAP LIVE: khung biển số và thang khoảng cách ước tính tới xe phía trước" loading="lazy"><span class="illu">Hình ảnh minh họa</span></div></div>
+      <div class="phone" id="phone"><div class="in"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/p_ar_v2.webp" alt="Video AR trên VIETMAP LIVE: khoảng cách và tốc độ các xe xung quanh, biển giới hạn tốc độ, tốc độ xe mình và bản đồ" loading="lazy" width="1400" height="662"><span class="illu">Hình ảnh minh họa</span></div></div>
       <div>
         <div class="feat">
           <div class="ft rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg><h3>Kết nối Wi-Fi 6 và Bluetooth</h3><p>Mở VIETMAP REC hoặc VIETMAP LIVE bấm "Ok" để tự kết nối xem và tải video.</p></div>
@@ -614,8 +616,8 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
     <div class="pcard rv">
       <div class="pvis">
         <div class="duo">
-          <figure class="m"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@ed32d24/t_front_c.webp" alt="Mặt trước VIETMAP S770 với màn hình IPS 2.4 inch và 5 nút bấm" loading="lazy" width="497" height="405"><figcaption>Thân máy: camera trước + trong xe</figcaption></figure>
-          <figure class="r"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@ed32d24/t_rear_c.webp" alt="Camera sau R04 đi kèm" loading="lazy" width="219" height="408"><figcaption>Camera sau R04</figcaption></figure>
+          <figure class="m"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/t_front_c.webp" alt="Mặt trước VIETMAP S770 với màn hình IPS 2.4 inch và 5 nút bấm" loading="lazy" width="497" height="405"><figcaption>Thân máy: camera trước + trong xe</figcaption></figure>
+          <figure class="r"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/t_rear_c.webp" alt="Camera sau R04 đi kèm" loading="lazy" width="219" height="408"><figcaption>Camera sau R04</figcaption></figure>
         </div>
       </div>
       <div class="pbody">
@@ -624,8 +626,8 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
         <div class="gifts">
           <p class="gh">🎁 Quà tặng kèm sản phẩm</p>
           <div class="gg">
-            <div class="gi"><div class="gimg sd"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@ed32d24/g_sd64.webp" alt="Thẻ nhớ VIETMAP 64GB" loading="lazy" width="520" height="382"></div><b>Thẻ nhớ 64GB</b><span>Có sẵn trong hộp, dùng ngay</span></div>
-            <div class="gi"><div class="gimg vml"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@ed32d24/g_vml_t.webp" alt="Thẻ VIETMAP LIVE" loading="lazy" width="900" height="760"></div><b>VIETMAP LIVE Pro 6 tháng</b><span>Gắn vào số điện thoại kích hoạt S770</span></div>
+            <div class="gi"><div class="gimg sd"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/g_sd64.webp" alt="Thẻ nhớ VIETMAP 64GB" loading="lazy" width="520" height="382"></div><b>Thẻ nhớ 64GB</b><span>Có sẵn trong hộp, dùng ngay</span></div>
+            <div class="gi"><div class="gimg vml"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/g_vml_t.webp" alt="Thẻ VIETMAP LIVE" loading="lazy" width="900" height="760"></div><b>VIETMAP LIVE Pro 6 tháng</b><span>Gắn vào số điện thoại kích hoạt S770</span></div>
           </div>
         </div>
         <ul class="pl">
@@ -652,7 +654,7 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
         <details><summary>Mua máy rồi có cần mua thêm thẻ nhớ không?</summary><p>Trong hộp đã tặng kèm sẵn thẻ nhớ 64GB để dùng ngay. Nếu muốn lưu được lâu hơn, máy hỗ trợ thẻ nhớ MicroSD dung lượng tối đa 512GB.</p></details>
         <details><summary>Chính sách bảo hành như thế nào?</summary><p>Máy được bảo hành chính hãng 12 tháng kèm bảo hiểm trách nhiệm sản phẩm, 1 đổi 1 trong 30 ngày đầu nếu có lỗi phần cứng do nhà sản xuất.</p></details>
         <details><summary>Mua và lắp VIETMAP S770 ở đâu?</summary><p>VIETMAP S770 bán tại hệ thống đại lý VIETMAP toàn quốc. Anh/chị để lại số điện thoại ở form bên cạnh, đại lý gần nhất sẽ gọi tư vấn và hẹn lịch lắp.</p></details>
-        <details id="tvc"><summary>Xem TVC giới thiệu VIETMAP S770</summary><div class="vid"><video controls preload="none" playsinline poster="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@ed32d24/tvc_poster.webp" data-src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@ed32d24/s770_tvc_720p.mp4"></video></div></details>
+        <details id="tvc"><summary>Xem TVC giới thiệu VIETMAP S770</summary><div class="vid"><video controls preload="none" playsinline poster="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/tvc_poster.webp" data-src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/s770_tvc_720p.mp4"></video></div></details>
       </div>
     </div>
     <div class="fbox" id="dang-ky">
@@ -691,7 +693,7 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
       Trụ sở: 03 Trần Nhân Tôn, P. An Đông, TP.HCM<br>
       Hotline: <a href="tel:0896164567">089 616 4567</a> · Email: support@vietmap.vn · Website: <a href="https://vietmap.vn/" target="_blank" rel="noopener">vietmap.vn</a>
     </div>
-    <img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@ed32d24/logo_w.webp" alt="VIETMAP" width="560" height="82" style="height:30px;width:auto">
+    <img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@fc7ba70/logo_w.webp" alt="VIETMAP" width="560" height="82" style="height:30px;width:auto">
   </div>
 </footer>
 
