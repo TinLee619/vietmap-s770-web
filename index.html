@@ -752,7 +752,7 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
 
   /* ảnh nền khối biển báo tải lười */
   var bg=document.querySelector('[data-bg]');
-  new IntersectionObserver(function(es,o){if(es[0].isIntersecting){bg.style.backgroundImage='url('+bg.dataset.bg+')';o.disconnect()}},{rootMargin:'800px'}).observe(bg);
+  new IntersectionObserver(function(es,o){if(es[0].isIntersecting){bg.style.backgroundImage='ur'+'l("'+bg.dataset.bg+'")'; /* không viết liền chữ u-r-l( ở đây: LadiPage khi xuất bản tự chèn đường dẫn vào chỗ đó, làm hỏng cả khối mã (lỗi 03-12) */o.disconnect()}},{rootMargin:'800px'}).observe(bg);
 
   /* TVC: chỉ gắn nguồn khi mở mục */
   var tvc=document.getElementById('tvc');
@@ -810,7 +810,9 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
     o3.observe(document.getElementById('ba-kenh'));
   }
   window.__B=B;
+  window.__s770ok=1;
 })();
 </script>
+<script>/* lưới an toàn: khối mã trên lỗi thì vẫn hiện mọi khối chữ, không để trang trống */if(!window.__s770ok)document.documentElement.classList.remove('js');</script>
 </body>
 </html>
