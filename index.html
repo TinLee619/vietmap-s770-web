@@ -8,7 +8,7 @@
 <meta name="description" content="VIETMAP S770: 3 kênh ghi hình, trong 1 hành trình. Camera trước 2K, camera trong xe hồng ngoại, camera sau R04. Giá 4.390.000đ trọn bộ 3 camera, tặng kèm thẻ nhớ 64GB và VIETMAP LIVE Pro 6 tháng.">
 <meta property="og:title" content="VIETMAP S770 · 3 kênh ghi hình, trong 1 hành trình">
 <meta property="og:description" content="Camera hành trình 3 kênh: phía trước, trong xe và phía sau. 4.390.000đ trọn bộ 3 camera.">
-<meta property="og:image" content="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/hero_bn_1200.webp">
+<meta property="og:image" content="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/hero_og.jpg">
 <meta name="theme-color" content="#031327">
 <link rel="icon" href="https://static.ladipage.net/68947f19bbabe10012a14ddc/favicon-20260420083540-jwy3e.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,6 +70,20 @@ a{color:inherit}
 .hero .res i{font-style:normal;opacity:.6;font-weight:700;margin:0 .06em}
 .hero h1{margin-top:12px;font-size:clamp(20px,2.1vw,28px);font-weight:700;line-height:1.3;color:#fff}
 .hero .type{margin-top:6px;font-size:clamp(15px,1.4vw,17px);color:rgba(255,255,255,.85)}
+/* 13/12: đặt sau .htxt/.res gốc để không bị đè lại. chữ đè camera sau R04 ở mọi cỡ máy tính. Camera sau bắt đầu ở 40% bề ngang ảnh; chữ đặt sát lề trái (4vw) và rộng tối đa 36vw */
+@media (min-width:901px){
+  .hero .wrap{width:auto;margin:0;padding:0 4vw}
+  .hero .hbg img{object-position:28% 50%}
+  .htxt{max-width:min(560px,calc(36vw - 20px))}
+  .hero .res{font-size:clamp(26px,3vw,60px)}
+}
+/* 13/12: 901–1100 px (cửa sổ hẹp, iPad ngang): khung màn đầu gần vuông nên ảnh "cover" cắt mất thân máy bên phải.
+   Ảnh giữ trọn bề ngang, nằm ở đáy, mép trên mờ dần vào nền xanh. */
+@media (min-width:901px) and (max-width:1100px){
+  .hero .hbg{top:auto}
+  .hero .hbg img{height:auto;aspect-ratio:1912/870;-webkit-mask-image:linear-gradient(transparent,#000 24%);mask-image:linear-gradient(transparent,#000 24%)}
+  .htxt{max-width:calc(36vw - 40px)}
+}
 .offer{margin-top:22px;display:grid;gap:4px}
 .offer .pr{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 .offer .pr b{font-size:clamp(30px,3.6vw,42px);font-weight:800;letter-spacing:-.02em;color:#fff}
@@ -233,11 +247,14 @@ a{color:inherit}
 .fimg{position:relative;border-radius:22px;overflow:hidden;background:#0d1117;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}
 .fimg>img{width:100%;height:100%;object-fit:cover}
 .fimg.ct>img{object-fit:contain;width:auto;height:auto;max-width:72%;max-height:84%}
-.fimg.pin{background:linear-gradient(160deg,#9db3cc,#5f7894)}
+.fimg.pin{background:radial-gradient(closest-side,#b9cadb,#7f97b2 70%,#5f7894)}
+.fimg.pin>img{-webkit-mask-image:radial-gradient(closest-side,#000 58%,transparent 98%);mask-image:radial-gradient(closest-side,#000 58%,transparent 98%)}
 .fimg.dev2{background:radial-gradient(closest-side,rgba(40,90,140,.4),transparent),#0d1117}
 .fimg.badges{background:linear-gradient(160deg,#1a2433,#0d1117);display:flex;justify-content:center;gap:6%}
 .fimg.badges img{max-height:66%;width:auto}
-.lockdot{position:absolute;left:65.1%;top:72.3%;width:9%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #ff8a3d;animation:lk 1.8s ease-out infinite}
+.lkw{position:relative;display:block;height:84%;aspect-ratio:900/733}
+.lkw img{display:block;width:100%;height:100%}
+.lockdot{position:absolute;left:65.3%;top:72.3%;width:9%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #ff8a3d;animation:lk 1.8s ease-out infinite}
 @keyframes lk{0%{transform:translate(-50%,-50%) scale(.6);opacity:1}100%{transform:translate(-50%,-50%) scale(1.8);opacity:0}}
 .ftxt .eyebrow{margin-bottom:8px}
 .ftxt h3{font-size:clamp(24px,2.8vw,34px);font-weight:800;line-height:1.2;letter-spacing:-.01em}
@@ -258,7 +275,7 @@ a{color:inherit}
 .pk .pim img{max-height:118px;max-width:88%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 10px 16px rgba(0,0,0,.5))}
 .pk b{font-size:16px;font-weight:600;line-height:1.3;color:#f1f4f8}
 .pk span{font-size:13px;color:rgba(232,238,245,.6);line-height:1.4}
-.pk .tg{position:absolute;top:12px;right:10px;font-size:11px;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:999px;background:var(--gold);color:#3b2600}
+.pk .tg{position:absolute;z-index:2;top:12px;right:10px;font-size:11px;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:999px;background:var(--gold);color:#3b2600}
 .gtotal{max-width:900px;margin:14px auto 0;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:16px 20px;border-radius:16px;background:linear-gradient(90deg,rgba(242,181,68,.16),rgba(242,181,68,.05));border:1px solid rgba(242,181,68,.4);text-align:center}
 .gtotal span{font-size:16px;color:#f7e2b5}
 .gtotal b{font-size:clamp(22px,2.6vw,28px);font-weight:900;color:var(--gold)}
@@ -374,18 +391,18 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
-<body data-base="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/">
+<body data-base="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/">
 
 <header class="nav" id="nav">
-  <a href="#mo-dau"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/logo_w.webp" alt="VIETMAP" width="560" height="82"></a>
+  <a href="#mo-dau"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/logo_w.webp" alt="VIETMAP" width="560" height="82"></a>
   <a class="btn" href="#dang-ky">Đăng ký tư vấn</a>
 </header>
 
 <!-- KHỐI 1 · MÀN ĐẦU (12/12: theo ảnh đầu trang mẫu) -->
 <section class="hero" id="mo-dau">
   <picture class="hbg">
-    <source media="(max-width:900px)" srcset="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/hero_bn_m.webp" width="900" height="603">
-    <img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/hero_bn.webp" alt="Bộ camera hành trình VIETMAP S770 đặt trên taplo: thân máy có camera trước, camera trong xe và camera sau R04" width="1912" height="870" fetchpriority="high">
+    <source media="(max-width:900px)" srcset="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/hero_bn_m.webp" width="900" height="603">
+    <img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/hero_bn.webp" alt="Bộ camera hành trình VIETMAP S770 đặt trên taplo: thân máy có camera trước, camera trong xe và camera sau R04" width="1912" height="870" fetchpriority="high">
   </picture>
   <div class="wrap">
     <div class="htxt">
@@ -422,19 +439,19 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
     </div>
     <div class="tri-grid">
       <div class="vis" aria-hidden="true">
-        <img class="s1" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/t_side.webp" alt="" loading="lazy">
-        <img class="s2" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/t_cabin.webp" alt="" loading="lazy">
-        <img class="s3" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/t_front.webp" alt="" loading="lazy">
-        <img class="rear" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/t_rear_c.webp" alt="" loading="lazy" width="219" height="408"><small>Camera sau R04</small>
+        <img class="s1" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/t_side.webp" alt="" loading="lazy">
+        <img class="s2" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/t_cabin.webp" alt="" loading="lazy">
+        <img class="s3" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/t_front.webp" alt="" loading="lazy">
+        <img class="rear" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/t_rear_c.webp" alt="" loading="lazy" width="219" height="408"><small>Camera sau R04</small>
       </div>
       <div class="right">
         <div class="dev">
           <div class="scr">
             <span class="rec"><i></i>REC</span>
             <span class="illu">Hình ảnh minh họa</span>
-            <div class="pane f"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/ai_front_day.webp" alt="Khung hình camera trước: đường phố Việt Nam phía trước xe" loading="lazy" width="1280" height="720"><span class="lb">① Trước · 2K</span></div>
-            <div class="pane c"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/ai_cabin_family.webp" alt="Khung hình camera trong xe gia đình: bố mẹ phía trước, con ngồi ghế trẻ em hàng sau" loading="lazy" width="1280" height="720"><span class="lb">② Trong xe</span></div>
-            <div class="pane r"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/ai_rear_day.webp" alt="Khung hình camera sau R04: đường phía sau xe nhìn qua kính sau" loading="lazy" width="1280" height="720"><span class="lb">③ Sau · R04</span></div>
+            <div class="pane f"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/ai_front_day.webp" alt="Khung hình camera trước: đường phố Việt Nam phía trước xe" loading="lazy" width="1280" height="720"><span class="lb">① Trước · 2K</span></div>
+            <div class="pane c"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/ai_cabin_family.webp" alt="Khung hình camera trong xe gia đình: bố mẹ phía trước, con ngồi ghế trẻ em hàng sau" loading="lazy" width="1280" height="720"><span class="lb">② Trong xe</span></div>
+            <div class="pane r"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/ai_rear_day.webp" alt="Khung hình camera sau R04: đường phía sau xe nhìn qua kính sau" loading="lazy" width="1280" height="720"><span class="lb">③ Sau · R04</span></div>
           </div>
           <span class="brand">VIETMAP</span><span class="mdl">S770</span>
         </div>
@@ -466,8 +483,8 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
     <div class="dn-grid">
       <div class="rv">
         <div class="cmp hint" data-cmp>
-          <img class="night" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/ai_cabin_family_night.webp" alt="Khoang xe gia đình ban đêm, camera trong ghi bằng hồng ngoại" loading="lazy" width="1280" height="720">
-          <img class="day" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/ai_cabin_family.webp" alt="Khoang xe gia đình ban ngày, màu thật" loading="lazy" width="1280" height="720">
+          <img class="night" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/ai_cabin_family_night.webp" alt="Khoang xe gia đình ban đêm, camera trong ghi bằng hồng ngoại" loading="lazy" width="1280" height="720">
+          <img class="day" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/ai_cabin_family.webp" alt="Khoang xe gia đình ban ngày, màu thật" loading="lazy" width="1280" height="720">
           <span class="t l">Ban ngày (màu thật)</span><span class="t r">Ban đêm (hồng ngoại)</span>
           <span class="illu">Hình ảnh minh họa</span>
           <i class="knob"></i>
@@ -485,7 +502,7 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
   <div class="wrap play">
     <div class="play-grid">
       <div class="m3d" id="m3dB">
-        <div class="fb" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/t_front.webp" alt="" loading="lazy"></div>
+        <div class="fb" aria-hidden="true"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/t_front.webp" alt="" loading="lazy"></div>
         <div class="r360" aria-hidden="true">
           <svg viewBox="0 0 48 48" fill="none" stroke="#5cc8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M40 24a16 16 0 1 1-6.2-12.6"/><path d="M34.5 5.5l-.7 5.9 5.9.7"/><text x="24" y="28.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" fill="#fff" stroke="none">360°</text></svg>
           <span><b>Xoay 360°</b><span>Kéo để xoay máy</span></span>
@@ -512,9 +529,9 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
     <div class="sg-grid">
       <div>
         <div class="sdev" id="sdev">
-          <img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/d_front.webp" alt="Màn hình VIETMAP S770 hiện biển báo đang được nhắc" loading="lazy" width="900" height="733">
+          <img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/d_front.webp" alt="Màn hình VIETMAP S770 hiện biển báo đang được nhắc" loading="lazy" width="900" height="733">
           <div class="sscr">
-            <img class="road" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/ai_front_day.webp" alt="" loading="lazy" width="1280" height="720">
+            <img class="road" src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/ai_front_day.webp" alt="" loading="lazy" width="1280" height="720">
             <span class="rec"><i></i>REC</span>
             <div class="ui" id="sui"><div class="ico" id="sico"></div><div class="nm" id="snm"></div></div>
           </div>
@@ -539,7 +556,7 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
       <p class="lead rv d2" style="margin-top:12px">Kết nối điện thoại với VIETMAP S770 qua Wi-Fi 6 và Bluetooth để xem, tải video ngay cạnh xe. Mỗi video được lưu kèm thông tin GPS, giúp Anh/chị thuận tiện tra cứu lại thời gian, tốc độ và vị trí di chuyển.</p>
     </div>
     <div class="vframe rv">
-      <video id="xlv" muted loop playsinline preload="none" poster="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/tvc_xemlai.webp" data-src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/tvc_xemlai.mp4" aria-label="Trích đoạn TVC VIETMAP S770: kết nối điện thoại, xem lại video và dữ liệu hành trình"></video>
+      <video id="xlv" muted loop playsinline preload="none" poster="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/tvc_xemlai.webp" data-src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/tvc_xemlai.mp4" aria-label="Trích đoạn TVC VIETMAP S770: kết nối điện thoại, xem lại video và dữ liệu hành trình"></video>
     </div>
     <div class="feat">
       <div class="ft rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg><h3>Kết nối Wi-Fi 6 và Bluetooth</h3><p>Kết nối với VIETMAP REC hoặc VIETMAP LIVE để xem và tải video trực tiếp trên điện thoại khi ở gần xe.</p></div>
@@ -557,23 +574,23 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
       <h2 class="h2 rv d1">Vận hành ổn định, bảo vệ những đoạn video quan trọng</h2>
     </div>
     <div class="frow">
-      <div class="fimg ct pin rv"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/t_pin.webp" alt="Pin siêu tụ điện" loading="lazy"></div>
+      <div class="fimg ct pin rv"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/t_pin.webp" alt="Pin siêu tụ điện" loading="lazy"></div>
       <div class="ftxt rv d1"><p class="eyebrow">Nguồn điện</p><h3>Pin siêu tụ điện</h3><p>VIETMAP S770 dùng pin siêu tụ điện thay cho pin thông thường, hạn chế phồng pin khi xe đỗ dưới nắng nóng và có tuổi thọ dài hơn.</p><div class="tags"><span>Hoạt động từ -10°C đến 60°C</span></div></div>
     </div>
     <div class="frow">
-      <div class="fimg rv"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/l_crash_lock.webp" alt="Khi xe va chạm, cảm biến G-sensor tự khóa đoạn video" loading="lazy" width="960" height="612"><span class="illu">Hình ảnh minh họa</span></div>
+      <div class="fimg rv"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/l_crash_lock.webp" alt="Khi xe va chạm, cảm biến G-sensor tự khóa đoạn video" loading="lazy" width="960" height="612"><span class="illu">Hình ảnh minh họa</span></div>
       <div class="ftxt rv d1"><p class="eyebrow">Tự động</p><h3>G-sensor tự khóa video khi va chạm</h3><p>Cảm biến G-sensor phát hiện va chạm và tự khóa đoạn video đang ghi, để đoạn này không bị ghi đè khi thẻ nhớ đầy.</p></div>
     </div>
     <div class="frow">
-      <div class="fimg ct dev2 rv"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/d_front.webp" alt="Nút khóa video nằm giữa hàng nút trên VIETMAP S770" loading="lazy" width="900" height="733"><i class="lockdot" aria-hidden="true"></i></div>
+      <div class="fimg ct dev2 rv"><span class="lkw"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/d_front.webp" alt="Nút khóa video nằm giữa hàng nút trên VIETMAP S770" loading="lazy" width="900" height="733"><i class="lockdot" aria-hidden="true"></i></span></div>
       <div class="ftxt rv d1"><p class="eyebrow">Chủ động</p><h3>Nút khóa video thủ công</h3><p>Gặp tình huống cần giữ lại, Anh/chị bấm nút khóa ở giữa hàng nút để khóa ngay đoạn video đang ghi.</p></div>
     </div>
     <div class="frow">
-      <div class="fimg rv"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/l_loop.webp" alt="Ghi vòng lặp: máy ghi liên tục, tự ghi đè đoạn cũ chưa khóa" loading="lazy" width="900" height="553"><span class="illu">Hình ảnh minh họa</span></div>
+      <div class="fimg rv"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/l_loop.webp" alt="Ghi vòng lặp: máy ghi liên tục, tự ghi đè đoạn cũ chưa khóa" loading="lazy" width="900" height="553"><span class="illu">Hình ảnh minh họa</span></div>
       <div class="ftxt rv d1"><p class="eyebrow">Ghi liên tục</p><h3>Ghi vòng lặp, thẻ nhớ tối đa 512GB</h3><p>Khi thẻ nhớ đầy, máy tự ghi đè lên những đoạn cũ chưa khóa để ghi liên tục, không cần xóa tay. Hỗ trợ thẻ MicroSD dung lượng tối đa 512GB.</p></div>
     </div>
     <div class="frow">
-      <div class="fimg badges rv"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/b_war.webp" alt="Bảo hành 12 tháng" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/b_ins.webp" alt="Bảo hiểm trách nhiệm sản phẩm 60.000.000.000 đồng" loading="lazy"></div>
+      <div class="fimg badges rv"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/b_war.webp" alt="Bảo hành 12 tháng" loading="lazy"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/b_ins.webp" alt="Bảo hiểm trách nhiệm sản phẩm 60.000.000.000 đồng" loading="lazy"></div>
       <div class="ftxt rv d1"><p class="eyebrow">An tâm sử dụng</p><h3>Bảo hiểm trách nhiệm sản phẩm đến 60 tỷ</h3><p>Bảo hành chính hãng 12 tháng, 1 đổi 1 trong 30 ngày đầu nếu có lỗi phần cứng do nhà sản xuất.</p></div>
     </div>
   </div>
@@ -587,12 +604,12 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
       <p class="big rv d1">4.390.000đ<small>đã gồm camera sau R04</small></p>
     </div>
     <div class="pack rv">
-      <div class="pk"><div class="pim"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/t_front_c.webp" alt="Thân máy VIETMAP S770" loading="lazy" width="497" height="405"></div><b>Thân máy S770</b><span>Camera trước + camera trong xe</span></div>
-      <div class="pk"><div class="pim"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/t_rear_c.webp" alt="Camera sau R04" loading="lazy" width="219" height="408"></div><b>Camera sau R04</b><span>Lắp bên trong kính sau</span></div>
-      <div class="pk"><i class="tg">QUÀ TẶNG</i><div class="pim"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/g_sd64.webp" alt="Thẻ nhớ VIETMAP 64GB" loading="lazy" width="520" height="382"></div><b>Thẻ nhớ 64GB</b><span>Có sẵn trong hộp, dùng ngay</span></div>
-      <div class="pk"><i class="tg">QUÀ TẶNG</i><div class="pim"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/g_vml_t.webp" alt="Thẻ VIETMAP LIVE" loading="lazy" width="900" height="760"></div><b>VIETMAP LIVE Pro 6 tháng</b><span>Gắn vào số điện thoại kích hoạt S770</span></div>
-      <div class="pk"><div class="pim"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/b_war.webp" alt="Bảo hành 12 tháng" loading="lazy"></div><b>Bảo hành 12 tháng</b><span>1 đổi 1 trong 30 ngày đầu nếu lỗi phần cứng do nhà sản xuất</span></div>
-      <div class="pk"><div class="pim"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/b_ins.webp" alt="Bảo hiểm trách nhiệm sản phẩm" loading="lazy"></div><b>Bảo hiểm trách nhiệm sản phẩm</b><span>Đến 60 tỷ đồng</span></div>
+      <div class="pk"><div class="pim"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/t_front_c.webp" alt="Thân máy VIETMAP S770" loading="lazy" width="497" height="405"></div><b>Thân máy S770</b><span>Camera trước + camera trong xe</span></div>
+      <div class="pk"><div class="pim"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/t_rear_c.webp" alt="Camera sau R04" loading="lazy" width="219" height="408"></div><b>Camera sau R04</b><span>Lắp bên trong kính sau</span></div>
+      <div class="pk"><i class="tg">QUÀ TẶNG</i><div class="pim"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/g_sd64.webp" alt="Thẻ nhớ VIETMAP 64GB" loading="lazy" width="520" height="382"></div><b>Thẻ nhớ 64GB</b><span>Có sẵn trong hộp, dùng ngay</span></div>
+      <div class="pk"><i class="tg">QUÀ TẶNG</i><div class="pim"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/g_vml_t.webp" alt="Thẻ VIETMAP LIVE" loading="lazy" width="900" height="760"></div><b>VIETMAP LIVE Pro 6 tháng</b><span>Gắn vào số điện thoại kích hoạt S770</span></div>
+      <div class="pk"><div class="pim"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/b_war.webp" alt="Bảo hành 12 tháng" loading="lazy"></div><b>Bảo hành 12 tháng</b><span>1 đổi 1 trong 30 ngày đầu nếu lỗi phần cứng do nhà sản xuất</span></div>
+      <div class="pk"><div class="pim"><img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/b_ins.webp" alt="Bảo hiểm trách nhiệm sản phẩm" loading="lazy"></div><b>Bảo hiểm trách nhiệm sản phẩm</b><span>Đến 60 tỷ đồng</span></div>
     </div>
     <div class="gtotal rv"><span>🎁 Tổng giá trị quà tặng</span><b>895.000đ</b></div>
     <div class="foot">
@@ -616,7 +633,7 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
         <details><summary>Mua máy rồi có cần mua thêm thẻ nhớ không?</summary><p>Trong hộp đã tặng kèm sẵn thẻ nhớ 64GB để dùng ngay. Nếu muốn lưu được lâu hơn, máy hỗ trợ thẻ nhớ MicroSD dung lượng tối đa 512GB.</p></details>
         <details><summary>Chính sách bảo hành như thế nào?</summary><p>Máy được bảo hành chính hãng 12 tháng kèm bảo hiểm trách nhiệm sản phẩm đến 60 tỷ, 1 đổi 1 trong 30 ngày đầu nếu có lỗi phần cứng do nhà sản xuất.</p></details>
         <details><summary>Mua và lắp VIETMAP S770 ở đâu?</summary><p>VIETMAP S770 bán tại hệ thống đại lý VIETMAP toàn quốc. Anh/chị để lại số điện thoại ở form bên cạnh, đại lý gần nhất sẽ gọi tư vấn và hẹn lịch lắp.</p></details>
-        <details id="tvc"><summary>Xem TVC giới thiệu VIETMAP S770</summary><div class="vid"><video controls preload="none" playsinline poster="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/tvc_poster.webp" data-src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/s770_tvc_720p.mp4"></video></div></details>
+        <details id="tvc"><summary>Xem TVC giới thiệu VIETMAP S770</summary><div class="vid"><video controls preload="none" playsinline poster="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/tvc_poster.webp" data-src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/s770_tvc_720p.mp4"></video></div></details>
       </div>
     </div>
     <div class="fbox" id="dang-ky">
@@ -655,7 +672,7 @@ footer .fg{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;al
       Trụ sở: 03 Trần Nhân Tôn, P. An Đông, TP.HCM<br>
       Hotline: <a href="tel:0896164567">089 616 4567</a> · Email: support@vietmap.vn · Website: <a href="https://vietmap.vn/" target="_blank" rel="noopener">vietmap.vn</a>
     </div>
-    <img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@2230951/logo_w.webp" alt="VIETMAP" width="560" height="82" style="height:30px;width:auto">
+    <img src="https://cdn.jsdelivr.net/gh/TinLee619/vietmap-s770-web@0d54b70/logo_w.webp" alt="VIETMAP" width="560" height="82" style="height:30px;width:auto">
   </div>
 </footer>
 
